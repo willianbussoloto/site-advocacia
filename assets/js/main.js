@@ -18,6 +18,8 @@
       }
     } catch (e) {}
     try { if (window.gtag) window.gtag("event", "whatsapp_click", { event_label: label }); } catch (e) {}
+    // Formulário enviado também vira generate_lead no GA4 (evento-chave que dá para importar como conversão no Google Ads)
+    try { if (window.gtag && /-enviado$/.test(label)) window.gtag("event", "generate_lead", { event_label: label }); } catch (e) {}
     try { if (window.dataLayer) window.dataLayer.push({ event: "whatsapp_click", label: label }); } catch (e) {}
   }
 
